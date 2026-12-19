@@ -25,7 +25,7 @@ A named list of two elements:
 \itemize{
 \item \code{data}: a dataframe with columns "wl", "dark", "white", "scope" and
 "processed", in this order.
-\item \code{metadata}: a character vector with metadata including:
+\item \code{metadata}: a named character vector with metadata including:
 \itemize{
 \item \code{user}: Name of the spectrometer operator
 \item \code{datetime}: Timestamp of the recording in format '\%Y-\%m-\%d \%H:\%M:\%S'

@@ -142,16 +142,7 @@ lr_get_metadata <- function(
 
   res <- cbind(specnames, res, stringsAsFactors = FALSE)
 
-  colnames(res) <- c(
-    "name",
-    "user",
-    "datetime",
-    "spec_model",
-    "spec_ID",
-    paste(c("white", "dark", "sample"), "inttime", sep = "_"),
-    paste(c("white", "dark", "sample"), "avgs", sep = "_"),
-    paste(c("white", "dark", "sample"), "boxcar", sep = "_")
-  )
+  colnames(res) <- c("name", METADATA_FIELDS)
 
   res[, 6:14] <- vapply(res[, 6:14], as.numeric, numeric(nrow(res)))
   res$datetime <- as.POSIXct(res$datetime, tz = "UTC")

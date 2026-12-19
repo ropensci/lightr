@@ -107,10 +107,8 @@ lr_parse_craic_spc <- function(filename, ...) {
     processed
   )
 
-  metadata <- c(
-    NA_character_,
-    uncompress_spc_date(compressed_date),
-    rep(NA_character_, 11)
+  metadata <- make_metadata(
+    datetime = uncompress_spc_date(compressed_date)
   )
 
   return(list(data = as.data.frame(data), metadata = metadata))
