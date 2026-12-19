@@ -1,3 +1,19 @@
+test_that("uint_from_le_raw decodes unsigned little-endian bytes", {
+  expect_identical(uint_from_le_raw(raw()), 0)
+  expect_error(uint_from_le_raw(1L), "raw vector")
+  expect_identical(uint_from_le_raw(as.raw(c(0x01, 0x00))), 1)
+  expect_identical(uint_from_le_raw(as.raw(c(0x00, 0x01))), 256)
+  expect_identical(uint_from_le_raw(as.raw(c(0xff, 0xff))), 65535)
+  expect_identical(
+    uint_from_le_raw(as.raw(c(0x00, 0x00, 0x00, 0x80))),
+    2147483648
+  )
+  expect_identical(
+    uint_from_le_raw(as.raw(c(0xff, 0xff, 0xff, 0xff))),
+    4294967295
+  )
+})
+
 test_that("make_metadata follows the documented field order", {
   expect_identical(
     METADATA_FIELDS,

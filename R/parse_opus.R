@@ -68,14 +68,10 @@ lr_parse_brucker_opus <- function(filename, ...) {
   list(data = data, metadata = metadata)
 }
 
-opus_uint <- function(bytes) {
-  sum(as.numeric(bytes) * 256^(seq_along(bytes) - 1))
-}
-
 opus_directory <- function(f) {
   # Each entry describes a data type, a size in 32-bit words, and an offset.
   seek(f, 20L)
-  n_blocks <- opus_uint(readBin(f, "raw", n = 4L))
+  n_blocks <- uint_from_le_raw(readBin(f, "raw", n = 4L))
   if (n_blocks < 1 || n_blocks > 40) {
     stop("Invalid OPUS directory.", call. = FALSE)
   }
@@ -85,8 +81,8 @@ opus_directory <- function(f) {
     entry <- entries[(i - 1L) * 12L + 1:12]
     list(
       data_type = as.integer(entry[1L]),
-      size = opus_uint(entry[5:8]),
-      offset = opus_uint(entry[9:12])
+      size = uint_from_le_raw(entry[5:8]),
+      offset = uint_from_le_raw(entry[9:12])
     )
   })
 }
@@ -106,15 +102,15 @@ opus_parameters <- function(bytes) {
       return(list())
     }
 
-    type <- opus_uint(header[5:6])
-    size <- 2L * opus_uint(header[7:8])
+    type <- uint_from_le_raw(header[5:6])
+    size <- 2L * uint_from_le_raw(header[7:8])
     if (pos + 8L + size > length(bytes)) {
       return(list())
     }
     value <- bytes[seq.int(pos + 9L, length.out = size)]
     parameters[[tag]] <- switch(
       as.character(type),
-      "0" = opus_uint(value),
+      "0" = uint_from_le_raw(value),
       "1" = readBin(value, "numeric", n = 1L, size = size, endian = "little"),
       intToUtf8(as.integer(value[value != as.raw(0)]))
     )

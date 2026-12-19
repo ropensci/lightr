@@ -1,5 +1,8 @@
-int32_to_uint32 <- function(int32) {
-  int32 + (int32 < 0L) * 4294967296
+uint_from_le_raw <- function(bytes) {
+  if (!is.raw(bytes)) {
+    stop("`bytes` must be a raw vector.", call. = FALSE)
+  }
+  sum(as.numeric(bytes) * 256^(seq.int(0L, along.with = bytes)))
 }
 
 METADATA_FIELDS <- c(
