@@ -177,22 +177,18 @@ lr_parse_avantes_trm <- function(filename, ...) {
   data <- data[, c("wl", "dark", "white", "scope")]
   data$processed <- lr_compute_processed(data)
 
-  author <- NA_character_
-  specmodel <- NA_character_
-  metadata <- c(
-    author,
-    savetime,
-    specmodel,
-    specID,
-    dark_inttime,
-    white_inttime,
-    scope_inttime,
-    dark_average,
-    white_average,
-    scope_average,
-    dark_boxcar,
-    white_boxcar,
-    scope_boxcar
+  metadata <- make_metadata(
+    datetime = savetime,
+    spec_ID = specID,
+    white_inttime = white_inttime,
+    dark_inttime = dark_inttime,
+    sample_inttime = scope_inttime,
+    white_avgs = white_average,
+    dark_avgs = dark_average,
+    sample_avgs = scope_average,
+    white_boxcar = white_boxcar,
+    dark_boxcar = dark_boxcar,
+    sample_boxcar = scope_boxcar
   )
 
   return(list(data = data, metadata = metadata))
@@ -506,24 +502,18 @@ lr_parse_avasoft8 <- function(filename, specnum) {
     data <- as.data.frame(cbind(wl = xcoord, dark, white = reference, scope))
     data$processed <- NA_real_
 
-    author <- NA_character_
-    savetime <- uncompress_spc_date(SPCfiledate)
-    specmodel <- NA_character_
-
-    metadata <- metadata <- c(
-      author,
-      savetime,
-      specmodel,
-      specID,
-      dark_inttime,
-      white_inttime,
-      scope_inttime,
-      dark_average,
-      white_average,
-      scope_average,
-      dark_boxcar,
-      white_boxcar,
-      scope_boxcar
+    metadata <- make_metadata(
+      datetime = uncompress_spc_date(SPCfiledate),
+      spec_ID = specID,
+      white_inttime = white_inttime,
+      dark_inttime = dark_inttime,
+      sample_inttime = scope_inttime,
+      white_avgs = white_average,
+      dark_avgs = dark_average,
+      sample_avgs = scope_average,
+      white_boxcar = white_boxcar,
+      dark_boxcar = dark_boxcar,
+      sample_boxcar = scope_boxcar
     )
 
     if (specnum == i) {

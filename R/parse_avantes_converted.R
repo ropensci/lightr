@@ -61,20 +61,20 @@ lr_parse_avantes_ttt <- function(filename, ...) {
   dark_average <- white_average <- scope_average <- average
   dark_boxcar <- white_boxcar <- scope_boxcar <- boxcar
 
-  metadata <- c(
-    author,
-    savetime,
-    specmodel,
-    specID,
-    dark_inttime,
-    white_inttime,
-    scope_inttime,
-    dark_average,
-    white_average,
-    scope_average,
-    dark_boxcar,
-    white_boxcar,
-    scope_boxcar
+  metadata <- make_metadata(
+    user = author,
+    datetime = savetime,
+    spec_model = specmodel,
+    spec_ID = specID,
+    white_inttime = white_inttime,
+    dark_inttime = dark_inttime,
+    sample_inttime = scope_inttime,
+    white_avgs = white_average,
+    dark_avgs = dark_average,
+    sample_avgs = scope_average,
+    white_boxcar = white_boxcar,
+    dark_boxcar = dark_boxcar,
+    sample_boxcar = scope_boxcar
   )
 
   data_ind <- grep("^([[:digit:];.,-])+$", content)

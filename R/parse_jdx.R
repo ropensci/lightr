@@ -54,20 +54,20 @@ lr_parse_oceanoptics_jdx <- function(filename, ...) {
   dark_meta <- get_block_metadata(which(blocktype == "dark"))
   white_meta <- get_block_metadata(which(blocktype == "reference"))
 
-  metadata <- c(
-    author,
-    savetime,
-    specmodel,
-    specID,
-    dark_meta[1],
-    white_meta[1],
-    scope_meta[1],
-    dark_meta[2],
-    white_meta[2],
-    scope_meta[2],
-    dark_meta[3],
-    white_meta[3],
-    scope_meta[3]
+  metadata <- make_metadata(
+    user = author,
+    datetime = savetime,
+    spec_model = specmodel,
+    spec_ID = specID,
+    dark_inttime = dark_meta[1],
+    white_inttime = white_meta[1],
+    sample_inttime = scope_meta[1],
+    dark_avgs = dark_meta[2],
+    white_avgs = white_meta[2],
+    sample_avgs = scope_meta[2],
+    dark_boxcar = dark_meta[3],
+    white_boxcar = white_meta[3],
+    sample_boxcar = scope_meta[3]
   )
 
   get_data <- function(index) {

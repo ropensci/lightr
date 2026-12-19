@@ -64,7 +64,7 @@ test_that("Similar output for all parsers", {
       c("", "fail", "DRK", "REF", "Raw8", "IRR8", "zip")
   ]
 
-  lapply(files, function(file) {
+  for (file in files) {
     res <- expect_silent(dispatch_parser(
       test.file(file),
       sep = ",",
@@ -77,7 +77,7 @@ test_that("Similar output for all parsers", {
     expect_named(res[[1]], c("wl", "dark", "white", "scope", "processed"))
     expect_length(res[[2]], 13)
     expect_type(res[[2]], "character")
-    expect_named(res[[2]], NULL)
+    expect_named(res[[2]], METADATA_FIELDS)
     expect_true(
       is.na(res[[2]][2]) ||
         grepl(
@@ -85,5 +85,5 @@ test_that("Similar output for all parsers", {
           res[[2]][2]
         )
     )
-  })
+  }
 })

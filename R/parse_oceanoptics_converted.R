@@ -146,24 +146,20 @@ lr_parse_oceanoptics_jaz <- function(filename, ...) {
     boxcar
   )
 
-  dark_inttime <- white_inttime <- scope_inttime <- inttime
-  dark_average <- white_average <- scope_average <- average
-  dark_boxcar <- white_boxcar <- scope_boxcar <- boxcar
-
-  metadata <- c(
-    author,
-    savetime,
-    specmodel,
-    specID,
-    dark_inttime,
-    white_inttime,
-    scope_inttime,
-    dark_average,
-    white_average,
-    scope_average,
-    dark_boxcar,
-    white_boxcar,
-    scope_boxcar
+  metadata <- make_metadata(
+    user = author,
+    datetime = savetime,
+    spec_model = specmodel,
+    spec_ID = specID,
+    dark_inttime = inttime,
+    white_inttime = inttime,
+    sample_inttime = inttime,
+    dark_avgs = average,
+    white_avgs = average,
+    sample_avgs = average,
+    dark_boxcar = boxcar,
+    white_boxcar = boxcar,
+    sample_boxcar = boxcar
   )
 
   # SPECTRA
