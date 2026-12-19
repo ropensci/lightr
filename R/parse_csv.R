@@ -33,7 +33,7 @@ lr_parse_csv <- function(filename, decimal = ".", sep = ",", ...) {
   # Reorder columns
   data <- data[, c("wl", "dark", "white", "scope", "processed")]
 
-  metadata <- rep(NA_character_, 13)
+  metadata <- make_metadata()
 
   return(list(data = data, metadata = metadata))
 }

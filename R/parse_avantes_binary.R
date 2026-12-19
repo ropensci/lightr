@@ -177,22 +177,18 @@ lr_parse_avantes_trm <- function(filename, ...) {
   data <- data[, c("wl", "dark", "white", "scope")]
   data$processed <- lr_compute_processed(data)
 
-  author <- NA_character_
-  specmodel <- NA_character_
-  metadata <- c(
-    author,
-    savetime,
-    specmodel,
-    specID,
-    dark_inttime,
-    white_inttime,
-    scope_inttime,
-    dark_average,
-    white_average,
-    scope_average,
-    dark_boxcar,
-    white_boxcar,
-    scope_boxcar
+  metadata <- make_metadata(
+    datetime = savetime,
+    spec_ID = specID,
+    white_inttime = white_inttime,
+    dark_inttime = dark_inttime,
+    sample_inttime = scope_inttime,
+    white_avgs = white_average,
+    dark_avgs = dark_average,
+    sample_avgs = scope_average,
+    white_boxcar = white_boxcar,
+    dark_boxcar = dark_boxcar,
+    sample_boxcar = scope_boxcar
   )
 
   return(list(data = data, metadata = metadata))
@@ -293,14 +289,9 @@ lr_parse_avasoft8 <- function(filename, specnum) {
 
   for (i in seq_len(numspectra)) {
     # total length of the subfile
-    # If trying to read directly as unsigned, we get:
-    # In readBin() :
-    # 'signed = FALSE' is only valid for integers of sizes 1 and 2
     # FIXME: we should in theory be able to use this to skip non-relevant
     # subfiles
-    length <- int32_to_uint32(
-      readBin(f, "integer", size = 4, n = 1, endian = "little")
-    )
+    length <- uint_from_le_raw(readBin(f, "raw", n = 4L))
 
     seqnum <- readBin(f, "integer", size = 1, signed = FALSE, endian = "little")
 
@@ -372,11 +363,9 @@ lr_parse_avasoft8 <- function(filename, specnum) {
       size = 4,
       endian = "little"
     )
-    m_integrationdelay <- int32_to_uint32(
-      readBin(f, "integer", size = 4, endian = "little")
-    )
-    dark_average <- white_average <- scope_average <- int32_to_uint32(
-      readBin(f, "integer", size = 4, endian = "little")
+    m_integrationdelay <- uint_from_le_raw(readBin(f, "raw", n = 4L))
+    dark_average <- white_average <- scope_average <- uint_from_le_raw(
+      readBin(f, "raw", n = 4L)
     )
 
     ## DarkCorrectionType
@@ -444,12 +433,8 @@ lr_parse_avasoft8 <- function(filename, specnum) {
       signed = FALSE,
       endian = "little"
     )
-    m_laserdelay <- int32_to_uint32(
-      readBin(f, "integer", size = 4, endian = "little")
-    )
-    m_laserwidth <- int32_to_uint32(
-      readBin(f, "integer", size = 4, endian = "little")
-    )
+    m_laserdelay <- uint_from_le_raw(readBin(f, "raw", n = 4L))
+    m_laserwidth <- uint_from_le_raw(readBin(f, "raw", n = 4L))
     m_laserwavelength <- readBin(f, "numeric", size = 4, endian = "little")
     m_storetoram <- readBin(
       f,
@@ -506,24 +491,18 @@ lr_parse_avasoft8 <- function(filename, specnum) {
     data <- as.data.frame(cbind(wl = xcoord, dark, white = reference, scope))
     data$processed <- NA_real_
 
-    author <- NA_character_
-    savetime <- uncompress_spc_date(SPCfiledate)
-    specmodel <- NA_character_
-
-    metadata <- metadata <- c(
-      author,
-      savetime,
-      specmodel,
-      specID,
-      dark_inttime,
-      white_inttime,
-      scope_inttime,
-      dark_average,
-      white_average,
-      scope_average,
-      dark_boxcar,
-      white_boxcar,
-      scope_boxcar
+    metadata <- make_metadata(
+      datetime = uncompress_spc_date(SPCfiledate),
+      spec_ID = specID,
+      white_inttime = white_inttime,
+      dark_inttime = dark_inttime,
+      sample_inttime = scope_inttime,
+      white_avgs = white_average,
+      dark_avgs = dark_average,
+      sample_avgs = scope_average,
+      white_boxcar = white_boxcar,
+      dark_boxcar = dark_boxcar,
+      sample_boxcar = scope_boxcar
     )
 
     if (specnum == i) {

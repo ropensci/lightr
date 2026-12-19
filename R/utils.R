@@ -2,6 +2,40 @@ int32_to_uint32 <- function(int32) {
   int32 + (int32 < 0L) * 4294967296
 }
 
+METADATA_FIELDS <- c(
+  "user",
+  "datetime",
+  "spec_model",
+  "spec_ID",
+  paste(c("white", "dark", "sample"), "inttime", sep = "_"),
+  paste(c("white", "dark", "sample"), "avgs", sep = "_"),
+  paste(c("white", "dark", "sample"), "boxcar", sep = "_")
+)
+
+make_metadata <- function(...) {
+  values <- list(...)
+  if (
+    length(values) > 0L &&
+      (is.null(names(values)) ||
+        !all(names(values) %in% METADATA_FIELDS) ||
+        anyDuplicated(names(values)))
+  ) {
+    stop("Metadata fields must be named exactly.", call. = FALSE)
+  }
+  if (any(lengths(values) > 1L)) {
+    stop("Metadata fields must be length-one vectors.", call. = FALSE)
+  }
+  # regex extraction can give character(0)
+  values <- values[lengths(values) > 0L]
+
+  default <- setNames(
+    as.list(rep(NA_character_, length(METADATA_FIELDS))),
+    METADATA_FIELDS
+  )
+  values <- modifyList(default, values)
+  vapply(values[METADATA_FIELDS], as.character, character(1))
+}
+
 convert_backward_tzdata <- function(tz) {
   # Convert timezones removed in tzdata 2024b.
   # This is a subset of what tzdata-backward is providing, based on cases we

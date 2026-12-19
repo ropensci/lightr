@@ -141,20 +141,20 @@ lr_parse_oceanoptics_procspec <- function(
   specmodel <- sub(".+\\.([[:alnum:]]+)$", "\\1", specclass)
   specID <- xml_text(xml_find_first(xml_source, ".//spectrometerSerialNumber"))
 
-  metadata <- c(
-    author,
-    savetime,
-    specmodel,
-    specID,
-    dark_inttime,
-    white_inttime,
-    scope_inttime,
-    dark_average,
-    white_average,
-    scope_average,
-    dark_boxcar,
-    white_boxcar,
-    scope_boxcar
+  metadata <- make_metadata(
+    user = author,
+    datetime = savetime,
+    spec_model = specmodel,
+    spec_ID = specID,
+    dark_inttime = dark_inttime,
+    white_inttime = white_inttime,
+    sample_inttime = scope_inttime,
+    dark_avgs = dark_average,
+    white_avgs = white_average,
+    sample_avgs = scope_average,
+    dark_boxcar = dark_boxcar,
+    white_boxcar = white_boxcar,
+    sample_boxcar = scope_boxcar
   )
 
   return(list(data = as.data.frame(specdf), metadata = metadata))

@@ -56,9 +56,14 @@ lr_parse_brucker_opus <- function(filename, ...) {
   # Flatten parameters; later blocks take precedence over earlier ones.
   shared <- unlist(unname(blocks))
   shared <- shared[!duplicated(names(shared), fromLast = TRUE)]
-  metadata <- rep(NA_character_, 13)
-  metadata[c(1, 3, 4, 8, 10)] <- shared[c("CNM", "INS", "SRN", "NSR", "NSS")]
-  metadata[2] <- opus_datetime(sample_parameters$DAT, sample_parameters$TIM)
+  metadata <- make_metadata(
+    user = shared["CNM"],
+    datetime = opus_datetime(sample_parameters$DAT, sample_parameters$TIM),
+    spec_model = shared["INS"],
+    spec_ID = shared["SRN"],
+    white_avgs = shared["NSR"],
+    sample_avgs = shared["NSS"]
+  )
 
   list(data = data, metadata = metadata)
 }

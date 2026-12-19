@@ -19,9 +19,23 @@ test_that("Bruker OPUS", {
   expect_identical(res$data$processed, 100 * res$data$scope / res$data$white)
   expect_identical(
     res$metadata,
-    c(
-      "Administrator", "2020-10-29 14:15:16", "VERTEX 70", "1532", NA, NA, NA,
-      "64", NA, "64", NA, NA, NA
+    setNames(
+      c(
+        "Administrator",
+        "2020-10-29 14:15:16",
+        "VERTEX 70",
+        "1532",
+        NA,
+        NA,
+        NA,
+        "64",
+        NA,
+        "64",
+        NA,
+        NA,
+        NA
+      ),
+      METADATA_FIELDS
     )
   )
   expect_identical(res, dispatch_parser(test.file("i1_sc.0")))
