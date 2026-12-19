@@ -47,6 +47,7 @@ importFrom(tools,
   file_path_sans_ext
 )
 importFrom(utils,
+  modifyList,
   read.csv,
   read.table,
   write.csv

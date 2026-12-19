@@ -15,6 +15,7 @@ METADATA_FIELDS <- c(
   paste(c("white", "dark", "sample"), "boxcar", sep = "_")
 )
 
+#' @importFrom utils modifyList
 make_metadata <- function(...) {
   values <- list(...)
   if (
