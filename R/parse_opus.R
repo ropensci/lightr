@@ -111,7 +111,7 @@ opus_parameters <- function(bytes) {
     if (pos + 8L + size > length(bytes)) {
       return(list())
     }
-    value <- bytes[(pos + 8L) + seq_len(size)]
+    value <- bytes[seq.int(pos + 9L, length.out = size)]
     parameters[[tag]] <- switch(
       as.character(type),
       "0" = opus_uint(value),
@@ -146,7 +146,7 @@ opus_spectrum <- function(f, array, parameters) {
 
   seek(f, array$offset)
   list(
-    x = seq(parameters$FXV, parameters$LXV, length.out = parameters$NPT),
+    x = seq.int(parameters$FXV, parameters$LXV, length.out = parameters$NPT),
     y = readBin(f, "numeric", n = parameters$NPT, size = 4L, endian = "little")
   )
 }
