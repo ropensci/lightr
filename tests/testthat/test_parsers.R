@@ -2,6 +2,9 @@ test_that("OceanOptics ProcSpec", {
   # We have mismatches that can't be reproduced from CRAN M1 machine
   skip_on_cran()
 
+  # Otherwise, we get a loading message in snapshot tests on some versions
+  library(digest)
+
   expect_snapshot(
     lr_parse_oceanoptics_procspec(
       test.file("tampered_procspec.zip"),
