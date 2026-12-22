@@ -57,6 +57,7 @@ jobs:
           extra-packages:
             rcmdcheck
             photobiologyInOut=?ignore-before-r=3.6.0
+            pavo=?ignore-before-r=4.2.0
 
       - uses: r-lib/actions/check-r-package@v2
         with:
