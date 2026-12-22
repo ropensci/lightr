@@ -12,6 +12,7 @@ export(lr_parse_avantes_roh)
 export(lr_parse_avantes_trm)
 export(lr_parse_avantes_trt)
 export(lr_parse_avantes_ttt)
+export(lr_parse_brucker_opus)
 export(lr_parse_craic_spc)
 export(lr_parse_csv)
 export(lr_parse_generic)
@@ -33,17 +34,28 @@ export(lr_parse_trm)
 export(lr_parse_trt)
 export(lr_parse_ttt)
 importFrom(future.apply,future_lapply)
-importFrom(progressr,progressor)
-importFrom(progressr,with_progress)
-importFrom(stats,approx)
-importFrom(stats,setNames)
-importFrom(tools,file_ext)
-importFrom(tools,file_path_sans_ext)
-importFrom(utils,read.csv)
-importFrom(utils,read.table)
-importFrom(utils,write.csv)
-importFrom(xml2,read_xml)
-importFrom(xml2,xml_double)
-importFrom(xml2,xml_find_all)
-importFrom(xml2,xml_find_first)
-importFrom(xml2,xml_text)
+importFrom(progressr,
+  progressor,
+  with_progress
+)
+importFrom(stats,
+  approx,
+  setNames
+)
+importFrom(tools,
+  file_ext,
+  file_path_sans_ext
+)
+importFrom(utils,
+  modifyList,
+  read.csv,
+  read.table,
+  write.csv
+)
+importFrom(xml2,
+  read_xml,
+  xml_double,
+  xml_find_all,
+  xml_find_first,
+  xml_text
+)

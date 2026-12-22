@@ -10,7 +10,7 @@
 #' @return A named list of two elements:
 #'   * `data`: a dataframe with columns "wl", "dark", "white", "scope" and
 #'     "processed", in this order.
-#'   * `metadata`: a character vector with metadata including:
+#'   * `metadata`: a named character vector with metadata including:
 #'     - `user`: Name of the spectrometer operator
 #'     - `datetime`: Timestamp of the recording in format '%Y-%m-%d %H:%M:%S'
 #'     and UTC timezone. If timezone is missing in source file, UTC time will
@@ -119,7 +119,7 @@ lr_parse_generic <- function(filename, decimal = ".", sep = NULL, ...) {
   nas <- !is.na(rawsplit)
   rawsplit <- rawsplit[, colSums(nas) > 0]
 
-  metadata <- rep(NA_character_, 13)
+  metadata <- make_metadata()
 
   data <- data.frame(
     wl = rawsplit[, 1],

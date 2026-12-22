@@ -146,24 +146,20 @@ lr_parse_oceanoptics_jaz <- function(filename, ...) {
     boxcar
   )
 
-  dark_inttime <- white_inttime <- scope_inttime <- inttime
-  dark_average <- white_average <- scope_average <- average
-  dark_boxcar <- white_boxcar <- scope_boxcar <- boxcar
-
-  metadata <- c(
-    author,
-    savetime,
-    specmodel,
-    specID,
-    dark_inttime,
-    white_inttime,
-    scope_inttime,
-    dark_average,
-    white_average,
-    scope_average,
-    dark_boxcar,
-    white_boxcar,
-    scope_boxcar
+  metadata <- make_metadata(
+    user = author,
+    datetime = savetime,
+    spec_model = specmodel,
+    spec_ID = specID,
+    dark_inttime = inttime,
+    white_inttime = inttime,
+    sample_inttime = inttime,
+    dark_avgs = average,
+    white_avgs = average,
+    sample_avgs = average,
+    dark_boxcar = boxcar,
+    white_boxcar = boxcar,
+    sample_boxcar = boxcar
   )
 
   # SPECTRA
@@ -193,11 +189,11 @@ lr_parse_oceanoptics_jaz <- function(filename, ...) {
 
   # Some files have an extra header for the data, some don't...
   # If they do, it looks like this header will always start with W
-  has_header <- startsWith(content[data_start + 1], "W")
+  has_header <- startsWith(content[data_start + 1L], "W")
 
   data <- content[seq.int(
-    data_start + 1,
-    data_end - 1
+    data_start + 1L,
+    data_end - 1L
   )]
 
   # Depending on the user locale, some files might use ',' as a decimal sep

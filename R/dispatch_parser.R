@@ -25,6 +25,7 @@ dispatch_parser <- function(filename, ...) {
     jaz = lr_parse_oceanoptics_jaz(filename, ...),
     jazirrad = lr_parse_oceanoptics_jazirrad(filename, ...),
     spc = lr_parse_oceanoptics_spc(filename, ...),
+    `0` = lr_parse_brucker_opus(filename, ...),
     csv = lr_parse_csv(filename, ...),
     lr_parse_generic(filename, ...)
   )

@@ -8,7 +8,7 @@ endian_linter <- function() {
     # 'endian=' is only relevant for size > 1 but it is difficult to determine
     # this statically since the default is to use natural size, which depends on
     # 'what='
-    bad_expr <- xml2::xml_find_all(
+    bad_expr <- xml_find_all(
       xml_calls,
       "parent::expr[
         not(SYMBOL_SUB[text() = 'endian'])
@@ -31,7 +31,7 @@ endian_linter <- function() {
       bad_expr[is.na(what) | what != "raw"],
       source_expression = source_expression,
       lint_message = paste(
-        xml2::xml_find_first(bad_expr, "string(.//SYMBOL_FUNCTION_CALL)"),
+        xml_find_first(bad_expr, "string(.//SYMBOL_FUNCTION_CALL)"),
         "should always include a value for 'endian'"
       ),
       type = "warning"

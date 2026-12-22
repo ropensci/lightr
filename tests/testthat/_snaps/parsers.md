@@ -3,6 +3,8 @@
     Code
       lr_parse_oceanoptics_procspec(test.file("tampered_procspec.zip"),
       verify_checksum = TRUE)
+    Message
+      Loading required namespace: digest
     Condition
       Error:
       ! The file has been modified since its creation by the spectrometer. This means data integrity may be compromised and it is unclear how much you can trust your results.
@@ -3666,11 +3668,16 @@
       3648 893.69  1984.5  2397.8  2501.4   125.0743
       
       $metadata
-       [1] "hugo"                "2016-03-16 13:18:31" "USB4000"            
-       [4] "USB4C00008"          "200"                 "200"                
-       [7] "200"                 "5"                   "5"                  
-      [10] "5"                   "0"                   "0"                  
-      [13] "0"                  
+                       user              datetime            spec_model 
+                     "hugo" "2016-03-16 13:18:31"             "USB4000" 
+                    spec_ID         white_inttime          dark_inttime 
+               "USB4C00008"                 "200"                 "200" 
+             sample_inttime            white_avgs             dark_avgs 
+                      "200"                   "5"                   "5" 
+                sample_avgs          white_boxcar           dark_boxcar 
+                        "5"                   "0"                   "0" 
+              sample_boxcar 
+                        "0" 
       
 
 ---
@@ -5731,11 +5738,16 @@
       2048 888.23 -26.50294   523.69004  193.851117   40.05032
       
       $metadata
-       [1] "doutrelant"          "2015-12-04 10:29:14" "JazUSB"             
-       [4] "JAZA2982"            "60"                  "60"                 
-       [7] "60"                  "15"                  "15"                 
-      [10] "15"                  "0"                   "0"                  
-      [13] "0"                  
+                       user              datetime            spec_model 
+               "doutrelant" "2015-12-04 10:29:14"              "JazUSB" 
+                    spec_ID         white_inttime          dark_inttime 
+                 "JAZA2982"                  "60"                  "60" 
+             sample_inttime            white_avgs             dark_avgs 
+                       "60"                  "15"                  "15" 
+                sample_avgs          white_boxcar           dark_boxcar 
+                       "15"                   "0"                   "0" 
+              sample_boxcar 
+                        "0" 
       
 
 ---
@@ -7796,11 +7808,16 @@
       2048 882.69 1643.93   100 1643.93 -2.7165e+02
       
       $metadata
-       [1] "user"                "2016-12-02 20:39:12" "USB2000Plus"        
-       [4] "USB2+H06330"         "20"                  "20"                 
-       [7] "20"                  "100"                 "100"                
-      [10] "100"                 "5"                   "5"                  
-      [13] "5"                  
+                       user              datetime            spec_model 
+                     "user" "2016-12-02 20:39:12"         "USB2000Plus" 
+                    spec_ID         white_inttime          dark_inttime 
+              "USB2+H06330"                  "20"                  "20" 
+             sample_inttime            white_avgs             dark_avgs 
+                       "20"                 "100"                 "100" 
+                sample_avgs          white_boxcar           dark_boxcar 
+                      "100"                   "5"                   "5" 
+              sample_boxcar 
+                        "5" 
       
 
 # OceanOptics others
@@ -11460,8 +11477,12 @@
       3648 893.69  2972.4  3473.8  3834.6   171.97707
       
       $metadata
-       [1] "hugo" NA     NA     NA     "400"  "400"  "400"  "5"    "5"    "5"   
-      [11] "0"    "0"    "0"   
+                user       datetime     spec_model        spec_ID  white_inttime 
+              "hugo"             NA             NA             NA          "400" 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+               "400"          "400"            "5"            "5"            "5" 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                 "0"            "0"            "0" 
       
 
 ---
@@ -15121,8 +15142,12 @@
       3648 893.69  1984.5  2397.8  2497.3   124.08319
       
       $metadata
-       [1] "hugo" NA     NA     NA     "200"  "200"  "200"  "5"    "5"    "5"   
-      [11] "0"    "0"    "0"   
+                user       datetime     spec_model        spec_ID  white_inttime 
+              "hugo"             NA             NA             NA          "200" 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+               "200"          "200"            "5"            "5"            "5" 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                 "0"            "0"            "0" 
       
 
 ---
@@ -18782,11 +18807,16 @@
       3648 893.69   NA    NA    NA   119.4252
       
       $metadata
-       [1] NA                    "2016-02-16 14:23:00" NA                   
-       [4] NA                    NA                    NA                   
-       [7] NA                    NA                    NA                   
-      [10] NA                    NA                    NA                   
-      [13] NA                   
+                       user              datetime            spec_model 
+                         NA "2016-02-16 14:23:00"                    NA 
+                    spec_ID         white_inttime          dark_inttime 
+                         NA                    NA                    NA 
+             sample_inttime            white_avgs             dark_avgs 
+                         NA                    NA                    NA 
+                sample_avgs          white_boxcar           dark_boxcar 
+                         NA                    NA                    NA 
+              sample_boxcar 
+                         NA 
       
 
 ---
@@ -20846,11 +20876,16 @@
       2048 886.44 1193.7  1689.9  1261.5    13.67924
       
       $metadata
-       [1] "jaz"                 "2011-08-29 16:23:13" NA                   
-       [4] "JAZA1479"            "24"                  "24"                 
-       [7] "24"                  "1"                   "1"                  
-      [10] "1"                   "0"                   "0"                  
-      [13] "0"                  
+                       user              datetime            spec_model 
+                      "jaz" "2011-08-29 16:23:13"                    NA 
+                    spec_ID         white_inttime          dark_inttime 
+                 "JAZA1479"                  "24"                  "24" 
+             sample_inttime            white_avgs             dark_avgs 
+                       "24"                   "1"                   "1" 
+                sample_avgs          white_boxcar           dark_boxcar 
+                        "1"                   "0"                   "0" 
+              sample_boxcar 
+                        "0" 
       
 
 ---
@@ -22910,11 +22945,16 @@
       2048 891.92  -19.476574    NA  3598.9775  3.643908
       
       $metadata
-       [1] "jaz"                 "2013-09-16 02:15:43" NA                   
-       [4] "JAZA2517"            "495"                 "495"                
-       [7] "495"                 "3"                   "3"                  
-      [10] "3"                   "5"                   "5"                  
-      [13] "5"                  
+                       user              datetime            spec_model 
+                      "jaz" "2013-09-16 02:15:43"                    NA 
+                    spec_ID         white_inttime          dark_inttime 
+                 "JAZA2517"                 "495"                 "495" 
+             sample_inttime            white_avgs             dark_avgs 
+                      "495"                   "3"                   "3" 
+                sample_avgs          white_boxcar           dark_boxcar 
+                        "3"                   "5"                   "5" 
+              sample_boxcar 
+                        "5" 
       
 
 ---
@@ -26574,13 +26614,20 @@
       3648 889.03   NA    NA    NA    25.753
       
       $metadata
-       [1] "Valued Ocean Optics Customer" "2011-03-23 12:15:51"         
-       [3] NA                             "USB4C01507"                  
-       [5] "62"                           "62"                          
-       [7] "62"                           "20"                          
-       [9] "20"                           "20"                          
-      [11] "5"                            "5"                           
-      [13] "5"                           
+                                user                       datetime 
+      "Valued Ocean Optics Customer"          "2011-03-23 12:15:51" 
+                          spec_model                        spec_ID 
+                                  NA                   "USB4C01507" 
+                       white_inttime                   dark_inttime 
+                                "62"                           "62" 
+                      sample_inttime                     white_avgs 
+                                "62"                           "20" 
+                           dark_avgs                    sample_avgs 
+                                "20"                           "20" 
+                        white_boxcar                    dark_boxcar 
+                                 "5"                            "5" 
+                       sample_boxcar 
+                                 "5" 
       
 
 ---
@@ -27635,11 +27682,16 @@
       1043 1008.02   NA    NA    NA    94.118
       
       $metadata
-       [1] "katefeller"          "2015-09-01 21:24:36" NA                   
-       [4] "QEA7025"             "140"                 "140"                
-       [7] "140"                 "1"                   "1"                  
-      [10] "1"                   "0"                   "0"                  
-      [13] "0"                  
+                       user              datetime            spec_model 
+               "katefeller" "2015-09-01 21:24:36"                    NA 
+                    spec_ID         white_inttime          dark_inttime 
+                  "QEA7025"                 "140"                 "140" 
+             sample_inttime            white_avgs             dark_avgs 
+                      "140"                   "1"                   "1" 
+                sample_avgs          white_boxcar           dark_boxcar 
+                        "1"                   "0"                   "0" 
+              sample_boxcar 
+                        "0" 
       
 
 ---
@@ -29699,11 +29751,16 @@
       2048 884.34   NA    NA    NA    25.222
       
       $metadata
-       [1] "Adolfo"              "2016-08-19 18:19:52" NA                   
-       [4] "USB2+H11150"         "70"                  "70"                 
-       [7] "70"                  "15"                  "15"                 
-      [10] "15"                  "5"                   "5"                  
-      [13] "5"                  
+                       user              datetime            spec_model 
+                   "Adolfo" "2016-08-19 18:19:52"                    NA 
+                    spec_ID         white_inttime          dark_inttime 
+              "USB2+H11150"                  "70"                  "70" 
+             sample_inttime            white_avgs             dark_avgs 
+                       "70"                  "15"                  "15" 
+                sample_avgs          white_boxcar           dark_boxcar 
+                       "15"                   "5"                   "5" 
+              sample_boxcar 
+                        "5" 
       
 
 ---
@@ -31763,8 +31820,16 @@
       2048 889.44   NA    NA    NA    47.588
       
       $metadata
-      [1] "pedromon"            "2017-04-20 19:15:04" NA                   
-      [4] "1"                   "1"                   "1"                  
+                       user              datetime            spec_model 
+                 "pedromon" "2017-04-20 19:15:04"                    NA 
+                    spec_ID         white_inttime          dark_inttime 
+                         NA                    NA                    NA 
+             sample_inttime            white_avgs             dark_avgs 
+                         NA                   "1"                   "1" 
+                sample_avgs          white_boxcar           dark_boxcar 
+                        "1"                    NA                    NA 
+              sample_boxcar 
+                         NA 
       
 
 # Avantes
@@ -33218,9 +33283,12 @@
       1442 1100.13   NA    NA   774.30        NA
       
       $metadata
-       [1] NA          NA          NA          "1305084U1" "95"        "95"       
-       [7] "95"        "20"        "20"        "20"        "1"         "1"        
-      [13] "1"        
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA    "1305084U1"           "95" 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+                "95"           "95"           "20"           "20"           "20" 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                 "1"            "1"            "1" 
       
 
 ---
@@ -34855,9 +34923,12 @@
       1623 1100.35  -88.90   -98.15  -93.90    54.0541
       
       $metadata
-       [1] NA          NA          NA          "0804016U1" "100"       "100"      
-       [7] "100"       "20"        "20"        "20"        "0"         "0"        
-      [13] "0"        
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA    "0804016U1"          "100" 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+               "100"          "100"           "20"           "20"           "20" 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                 "0"            "0"            "0" 
       
 
 ---
@@ -36311,9 +36382,12 @@
       1442 1100.13 782.70   802.20  757.90 -127.179425
       
       $metadata
-       [1] NA          NA          NA          "1305084U1" "150"       "150"      
-       [7] "150"       "10"        "10"        "10"        "1"         "1"        
-      [13] "1"        
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA    "1305084U1"          "150" 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+               "150"          "150"           "10"           "10"           "10" 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                 "1"            "1"            "1" 
       
 
 ---
@@ -36726,9 +36800,12 @@
       401 700   NA    NA    NA   31.4912
       
       $metadata
-       [1] NA          NA          NA          "0804016U1" "100.00"    "100.00"   
-       [7] "100.00"    "20"        "20"        "20"        "0"         "0"        
-      [13] "0"        
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA    "0804016U1"       "100.00" 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+            "100.00"       "100.00"           "20"           "20"           "20" 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                 "0"            "0"            "0" 
       
 
 ---
@@ -38182,9 +38259,12 @@
       1442 1100.13 770.80   809.00  799.60   75.3930
       
       $metadata
-       [1] NA          NA          NA          "1305084U1" "150.00"    "150.00"   
-       [7] "150.00"    "10"        "10"        "10"        "1"         "1"        
-      [13] "1"        
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA    "1305084U1"       "150.00" 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+            "150.00"       "150.00"           "10"           "10"           "10" 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                 "1"            "1"            "1" 
       
 
 ---
@@ -39638,9 +39718,12 @@
       1442 1100.13   NA    NA   774.30        NA
       
       $metadata
-       [1] NA          NA          NA          "1305084U1" "95.00"     "95.00"    
-       [7] "95.00"     "20"        "20"        "20"        "1"         "1"        
-      [13] "1"        
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA    "1305084U1"        "95.00" 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+             "95.00"        "95.00"           "20"           "20"           "20" 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                 "1"            "1"            "1" 
       
 
 ---
@@ -41104,9 +41187,12 @@
       1452 700.00  21.385  3374.7 437.540   12.4100
       
       $metadata
-       [1] NA          NA          NA          "0411041S1" "175"       "175"      
-       [7] "175"       "20"        "20"        "20"        "0"         "0"        
-      [13] "0"        
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA    "0411041S1"          "175" 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+               "175"          "175"           "20"           "20"           "20" 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                 "0"            "0"            "0" 
       
 
 ---
@@ -42560,9 +42646,12 @@
       1442 1100.13   NA    NA 782.70        NA
       
       $metadata
-       [1] NA          NA          NA          "1305084U1" "150"       "150"      
-       [7] "150"       "10"        "10"        "10"        "1"         "1"        
-      [13] "1"        
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA    "1305084U1"          "150" 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+               "150"          "150"           "10"           "10"           "10" 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                 "1"            "1"            "1" 
       
 
 ---
@@ -44016,9 +44105,12 @@
       1442 1100.13   NA    NA   802.20        NA
       
       $metadata
-       [1] NA          NA          NA          "1305084U1" "150"       "150"      
-       [7] "150"       "10"        "10"        "10"        "1"         "1"        
-      [13] "1"        
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA    "1305084U1"          "150" 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+               "150"          "150"           "10"           "10"           "10" 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                 "1"            "1"            "1" 
       
 
 ---
@@ -44246,11 +44338,16 @@
       216 2350.19   547.167   554.833   584.167   482.611
       
       $metadata
-       [1] NA                    "2016-10-06 09:40:00" NA                   
-       [4] "1511108U1"           "639.25732421875"     "639.25732421875"    
-       [7] "639.25732421875"     "3"                   "3"                  
-      [10] "3"                   "0"                   "0"                  
-      [13] "0"                  
+                       user              datetime            spec_model 
+                         NA "2016-10-06 09:40:00"                    NA 
+                    spec_ID         white_inttime          dark_inttime 
+                "1511108U1"     "639.25732421875"     "639.25732421875" 
+             sample_inttime            white_avgs             dark_avgs 
+          "639.25732421875"                   "3"                   "3" 
+                sample_avgs          white_boxcar           dark_boxcar 
+                        "3"                   "0"                   "0" 
+              sample_boxcar 
+                        "0" 
       
 
 ---
@@ -45872,11 +45969,16 @@
       1610 1100.40 -4.7000e+01   135.5000  -15.20000  17.42466
       
       $metadata
-       [1] NA                    "2016-10-06 09:40:00" NA                   
-       [4] "1501154U1"           "84.9001541137695"    "84.9001541137695"   
-       [7] "84.9001541137695"    "10"                  "10"                 
-      [10] "10"                  "1"                   "1"                  
-      [13] "1"                  
+                       user              datetime            spec_model 
+                         NA "2016-10-06 09:40:00"                    NA 
+                    spec_ID         white_inttime          dark_inttime 
+                "1501154U1"    "84.9001541137695"    "84.9001541137695" 
+             sample_inttime            white_avgs             dark_avgs 
+         "84.9001541137695"                  "10"                  "10" 
+                sample_avgs          white_boxcar           dark_boxcar 
+                       "10"                   "1"                   "1" 
+              sample_boxcar 
+                        "1" 
       
 
 # CRAIC
@@ -49649,11 +49751,16 @@
       3761 949.93   NA    NA    NA 169.65741
       
       $metadata
-       [1] NA                    "2012-09-28 15:47:00" NA                   
-       [4] NA                    NA                    NA                   
-       [7] NA                    NA                    NA                   
-      [10] NA                    NA                    NA                   
-      [13] NA                   
+                       user              datetime            spec_model 
+                         NA "2012-09-28 15:47:00"                    NA 
+                    spec_ID         white_inttime          dark_inttime 
+                         NA                    NA                    NA 
+             sample_inttime            white_avgs             dark_avgs 
+                         NA                    NA                    NA 
+                sample_avgs          white_boxcar           dark_boxcar 
+                         NA                    NA                    NA 
+              sample_boxcar 
+                         NA 
       
 
 # Generic
@@ -51668,7 +51775,12 @@
       1994 700.03   NA    NA    NA    15.408
       
       $metadata
-       [1] NA NA NA NA NA NA NA NA NA NA NA NA NA
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA             NA             NA 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+                  NA             NA             NA             NA             NA 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                  NA             NA             NA 
       
 
 ---
@@ -55119,7 +55231,12 @@
       3439 2500.14   NA    NA    NA   2.20339
       
       $metadata
-       [1] NA NA NA NA NA NA NA NA NA NA NA NA NA
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA             NA             NA 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+                  NA             NA             NA             NA             NA 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                  NA             NA             NA 
       
 
 ---
@@ -57053,7 +57170,12 @@
       1922 1133.5   NA    NA    NA 0.0000e+00
       
       $metadata
-       [1] NA NA NA NA NA NA NA NA NA NA NA NA NA
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA             NA             NA 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+                  NA             NA             NA             NA             NA 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                  NA             NA             NA 
       
 
 ---
@@ -60826,7 +60948,12 @@
       3761 949.93   NA    NA    NA  169.6574
       
       $metadata
-       [1] NA NA NA NA NA NA NA NA NA NA NA NA NA
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA             NA             NA 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+                  NA             NA             NA             NA             NA 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                  NA             NA             NA 
       
 
 ---
@@ -62886,7 +63013,12 @@
       2048 889.44   NA    NA    NA    47.588
       
       $metadata
-       [1] NA NA NA NA NA NA NA NA NA NA NA NA NA
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA             NA             NA 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+                  NA             NA             NA             NA             NA 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                  NA             NA             NA 
       
 
 ---
@@ -64946,7 +65078,12 @@
       2048 884.34   NA    NA    NA    25.222
       
       $metadata
-       [1] NA NA NA NA NA NA NA NA NA NA NA NA NA
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA             NA             NA 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+                  NA             NA             NA             NA             NA 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                  NA             NA             NA 
       
 
 # csv parser
@@ -66952,6 +67089,11 @@
       1994 700.03   NA    NA    NA    15.408
       
       $metadata
-       [1] NA NA NA NA NA NA NA NA NA NA NA NA NA
+                user       datetime     spec_model        spec_ID  white_inttime 
+                  NA             NA             NA             NA             NA 
+        dark_inttime sample_inttime     white_avgs      dark_avgs    sample_avgs 
+                  NA             NA             NA             NA             NA 
+        white_boxcar    dark_boxcar  sample_boxcar 
+                  NA             NA             NA 
       
 

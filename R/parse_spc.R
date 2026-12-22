@@ -43,7 +43,7 @@ lr_parse_craic_spc <- function(filename, ...) {
   experiment_type <- readBin(f, "raw", n = 1, endian = "little")
   exponent_y_values <- readBin(f, "raw", n = 1, endian = "little")
 
-  dat_len <- readBin(f, "integer", n = 1, size = 4, endian = "little")
+  dat_len <- uint_from_le_raw(readBin(f, "raw", n = 4L))
 
   firstx <- readBin(f, "double", n = 1, size = 8, endian = "little")
   firsty <- readBin(f, "double", n = 1, size = 8, endian = "little")
@@ -107,10 +107,8 @@ lr_parse_craic_spc <- function(filename, ...) {
     processed
   )
 
-  metadata <- c(
-    NA_character_,
-    uncompress_spc_date(compressed_date),
-    rep(NA_character_, 11)
+  metadata <- make_metadata(
+    datetime = uncompress_spc_date(compressed_date)
   )
 
   return(list(data = as.data.frame(data), metadata = metadata))
