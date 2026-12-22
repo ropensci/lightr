@@ -1,5 +1,10 @@
 # lightr (development version)
 
+## Breaking changes
+
+* Low-level parsers `lr_parse_XXX_XXX()` now return metadata as a **named** 
+  character vector (it was previously unnamed).
+
 # lightr 2.1.0
 
 ## New features
